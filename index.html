@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karsa Studio — Desain Interior &amp; Arsitektur Jakarta</title>
+  <meta name="description" content="Karsa Studio adalah studio desain interior dan arsitektur di Jakarta yang merancang hunian residensial dan ruang komersial untuk bertahan lama.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A1918'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F4EF' font-family='Georgia,serif' font-size='18' font-weight='700'%3EK.%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts: Playfair Display (editorial serif) & Plus Jakarta Sans (clean UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Progressive enhancement flag for scroll reveal (safe for iOS 13+ & Android 80+) -->
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !reduced) {
+        document.documentElement.className += ' js-reveal';
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <!-- 1. Navbar Minimalis -->
+  <header class="site-header" id="beranda">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#beranda" aria-label="Karsa Studio — Beranda">KARSA.</a>
+
+      <nav class="site-nav" aria-label="Utama">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <svg class="icon icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <svg class="icon icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <ul class="nav-list-desktop">
+          <li><a class="nav-link" href="#karya">Karya</a></li>
+          <li><a class="nav-link" href="#layanan">Layanan</a></li>
+          <li><a class="nav-link" href="#tentang">Tentang</a></li>
+          <li class="nav-cta-item">
+            <a class="btn btn-nav" href="#konsultasi">Konsultasi</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" hidden>
+      <div class="container mobile-drawer-inner">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#karya">Karya</a></li>
+          <li><a class="mobile-nav-link" href="#layanan">Layanan</a></li>
+          <li><a class="mobile-nav-link" href="#tentang">Tentang</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <a class="btn btn-primary btn-full" href="#konsultasi">Konsultasi</a>
+          <p class="mobile-drawer-meta">Kemang Timur, Jakarta Selatan</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- 2. Hero Section (Asimetris) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-headline-col">
+            <p class="eyebrow">Studio Desain Interior &amp; Arsitektur — Jakarta</p>
+            <h1 class="hero-title" id="judul-utama" tabindex="-1">Ruang yang dirancang untuk bertahan lama.</h1>
+          </div>
+
+          <div class="hero-detail-col">
+            <p class="hero-subtitle">
+              Kami merancang interior residensial dan ruang komersial yang tenang, fungsional, serta selaras dengan cahaya dan keseharian penghuninya.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#konsultasi">
+                <span>Jadwalkan Diskusi</span>
+                <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a class="link-editorial" href="#karya">Lihat Karya</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="media-frame frame-hero">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?fit=crop&amp;w=800&amp;q=80&amp;fm=webp 800w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?fit=crop&amp;w=1600&amp;q=82&amp;fm=webp 1600w"
+                sizes="(max-width: 767px) 100vw, 1200px"
+              >
+              <img
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?fit=crop&amp;w=1600&amp;q=82&amp;fm=jpg"
+                srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?fit=crop&amp;w=800&amp;q=80&amp;fm=jpg 800w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?fit=crop&amp;w=1600&amp;q=82&amp;fm=jpg 1600w"
+                sizes="(max-width: 767px) 100vw, 1200px"
+                alt="Ruang keluarga modern bernuansa hangat dengan dinding batu lembut, bukaan jendela kayu berbingkai lebar, dan furnitur kulit terakota"
+                width="1600"
+                height="900"
+                fetchpriority="high"
+              >
+            </picture>
+          </div>
+          <figcaption class="hero-caption">
+            <span>Residensial &amp; Komersial</span>
+            <span>Jakarta — Est. 2018</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Karya Pilihan (Selected Works) -->
+    <section class="section section-works" id="karya">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <p class="eyebrow">01 — Karya Pilihan</p>
+            <h2 class="section-title">Karya Pilihan</h2>
+          </div>
+          <p class="section-intro">
+            Tiga proyek terpilih yang menonjolkan material jujur, proporsi yang tenang, dan kenyamanan jangka panjang.
+          </p>
+        </div>
+
+        <div class="works-layout">
+          <!-- Proyek 1: Featured Large -->
+          <article class="project-item project-featured reveal" data-delay="0">
+            <a class="project-link" href="#konsultasi" aria-label="Rumah Kayu Kemang, Arsitektur &amp; Interior, 2025 — Jadwalkan diskusi proyek serupa">
+              <div class="media-frame frame-featured">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fit=crop&amp;w=800&amp;q=80&amp;fm=webp 800w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fit=crop&amp;w=1600&amp;q=82&amp;fm=webp 1600w"
+                    sizes="(max-width: 767px) 100vw, 1200px"
+                  >
+                  <img
+                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fit=crop&amp;w=1600&amp;q=82&amp;fm=jpg"
+                    srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fit=crop&amp;w=800&amp;q=80&amp;fm=jpg 800w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fit=crop&amp;w=1600&amp;q=82&amp;fm=jpg 1600w"
+                    sizes="(max-width: 767px) 100vw, 1200px"
+                    alt="Rumah Kayu Kemang dengan fasad bilah kayu gelap, teras makan terbuka, dan pohon besar di halaman tengah"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  >
+                </picture>
+              </div>
+              <div class="project-meta">
+                <h3 class="project-name">Rumah Kayu Kemang</h3>
+                <p class="project-info">
+                  <span>Arsitektur &amp; Interior</span>
+                  <span class="meta-sep" aria-hidden="true">/</span>
+                  <span>2025</span>
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Baris Bawah: 2 Proyek Asimetris -->
+          <div class="works-secondary-grid">
+            <article class="project-item reveal" data-delay="0">
+              <a class="project-link" href="#konsultasi" aria-label="Kopi Tepi, Interior Komersial, 2024 — Jadwalkan diskusi proyek serupa">
+                <div class="media-frame frame-landscape">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?fit=crop&amp;w=960&amp;q=80&amp;fm=webp 960w, https://images.unsplash.com/photo-1555396273-367ea4eb4db5?fit=crop&amp;w=1400&amp;q=82&amp;fm=webp 1400w"
+                      sizes="(max-width: 767px) 100vw, 680px"
+                    >
+                    <img
+                      src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?fit=crop&amp;w=1400&amp;q=82&amp;fm=jpg"
+                      srcset="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?fit=crop&amp;w=960&amp;q=80&amp;fm=jpg 960w, https://images.unsplash.com/photo-1555396273-367ea4eb4db5?fit=crop&amp;w=1400&amp;q=82&amp;fm=jpg 1400w"
+                      sizes="(max-width: 767px) 100vw, 680px"
+                      alt="Interior kedai kopi Kopi Tepi dengan meja bar kayu solid, lantai semen ekspos, kursi rotan, dan pintu kaca berbingkai kayu"
+                      width="1400"
+                      height="1050"
+                      loading="lazy"
+                    >
+                  </picture>
+                </div>
+                <div class="project-meta">
+                  <h3 class="project-name">Kopi Tepi</h3>
+                  <p class="project-info">
+                    <span>Interior Komersial</span>
+                    <span class="meta-sep" aria-hidden="true">/</span>
+                    <span>2024</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+
+            <article class="project-item reveal" data-delay="80">
+              <a class="project-link" href="#konsultasi" aria-label="Hunian Teras Senopati, Renovasi &amp; Interior, 2024 — Jadwalkan diskusi proyek serupa">
+                <div class="media-frame frame-editorial">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?fit=crop&amp;w=960&amp;q=80&amp;fm=webp 960w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?fit=crop&amp;w=1400&amp;q=82&amp;fm=webp 1400w"
+                      sizes="(max-width: 767px) 100vw, 520px"
+                    >
+                    <img
+                      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?fit=crop&amp;w=1400&amp;q=82&amp;fm=jpg"
+                      srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?fit=crop&amp;w=960&amp;q=80&amp;fm=jpg 960w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?fit=crop&amp;w=1400&amp;q=82&amp;fm=jpg 1400w"
+                      sizes="(max-width: 767px) 100vw, 520px"
+                      alt="Ruang tamu dan dapur terbuka Hunian Teras Senopati dengan panel dinding kayu horizontal, bukaan kaca lebar, dan dinding batu alam"
+                      width="1400"
+                      height="1120"
+                      loading="lazy"
+                    >
+                  </picture>
+                </div>
+                <div class="project-meta">
+                  <h3 class="project-name">Hunian Teras Senopati</h3>
+                  <p class="project-info">
+                    <span>Renovasi &amp; Interior</span>
+                    <span class="meta-sep" aria-hidden="true">/</span>
+                    <span>2024</span>
+                  </p>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Layanan & Cara Kerja -->
+    <section class="section section-services" id="layanan">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <p class="eyebrow">02 — Layanan &amp; Cara Kerja</p>
+            <h2 class="section-title">Layanan Kami</h2>
+          </div>
+          <p class="section-intro">
+            Setiap proyek dimulai dari pemahaman mendalam terhadap lahan, kebiasaan penghuni, dan anggaran yang realistis.
+          </p>
+        </div>
+
+        <ol class="services-list" role="list">
+          <li class="service-row reveal" data-delay="0">
+            <span class="service-num" aria-hidden="true">01</span>
+            <h3 class="service-title">Desain Interior</h3>
+            <div class="service-desc-col">
+              <p class="service-desc">
+                Perancangan interior rumah tinggal, apartemen, hingga ruang usaha dengan fokus pada alur aktivitas, pencahayaan alami, dan pemilihan material yang matang seiring waktu.
+              </p>
+              <p class="service-scope">Konsep ruang · Gambar kerja detail · Kurasi material &amp; furnitur custom</p>
+            </div>
+          </li>
+
+          <li class="service-row reveal" data-delay="80">
+            <span class="service-num" aria-hidden="true">02</span>
+            <h3 class="service-title">Renovasi &amp; Bangun</h3>
+            <div class="service-desc-col">
+              <p class="service-desc">
+                Pendampingan terpadu dari gambar arsitektur, penyusunan anggaran transparan, hingga pengawasan berkala di lapangan bersama mitra kontraktor tepercaya.
+              </p>
+              <p class="service-scope">Perencanaan arsitektur · Penyusunan RAB · Pengawasan konstruksi</p>
+            </div>
+          </li>
+
+          <li class="service-row reveal" data-delay="160">
+            <span class="service-num" aria-hidden="true">03</span>
+            <h3 class="service-title">Konsultasi Tata Ruang</h3>
+            <div class="service-desc-col">
+              <p class="service-desc">
+                Sesi peninjauan denah, sirkulasi udara, dan potensi ruang sebelum Anda membeli properti atau memulai tahap pembangunan penuh.
+              </p>
+              <p class="service-scope">Audit denah · Studi kelayakan ruang · Arahan palet &amp; anggaran awal</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="process-strip reveal" data-delay="80">
+          <p class="process-heading">Cara Kerja Studio</p>
+          <ol class="process-steps" role="list">
+            <li class="process-step">
+              <span class="process-step-label">Tahap 01</span>
+              <span class="process-step-name">Diskusi &amp; Survei Lokasi</span>
+            </li>
+            <li class="process-step">
+              <span class="process-step-label">Tahap 02</span>
+              <span class="process-step-name">Konsep &amp; Gambar Kerja</span>
+            </li>
+            <li class="process-step">
+              <span class="process-step-label">Tahap 03</span>
+              <span class="process-step-name">Eksekusi &amp; Serah Terima</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tentang & Testimoni Klien -->
+    <section class="section section-testimonial" id="tentang">
+      <div class="container">
+        <div class="testimonial-wrap reveal">
+          <div class="about-lead">
+            <p class="eyebrow">03 — Tentang &amp; Cerita Klien</p>
+            <p class="about-summary">
+              Berbasis di Jakarta sejak 2018, Karsa Studio menangani jumlah proyek terbatas setiap tahunnya agar setiap detail konstruksi dan interior mendapatkan perhatian penuh dari prinsipal kami.
+            </p>
+          </div>
+
+          <figure class="editorial-quote">
+            <blockquote>
+              <p>“Karsa Studio tidak memaksakan gaya tertentu pada rumah kami. Mereka mendengarkan cara keluarga kami beraktivitas, memaksimalkan cahaya pagi, dan menghadirkan ruang yang terasa tenang setiap kali kami pulang.”</p>
+            </blockquote>
+            <figcaption class="quote-attribution">
+              <span class="quote-author">Nadia &amp; Rama Pratama</span>
+              <span class="quote-project">Rumah Kayu Kemang — Arsitektur &amp; Interior Residensial</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA Akhir -->
+    <section class="section section-cta" id="konsultasi">
+      <div class="container">
+        <div class="cta-grid reveal">
+          <div class="cta-heading-col">
+            <p class="eyebrow">04 — Konsultasi</p>
+            <h2 class="cta-title">Mari bicarakan ruang yang ingin Anda bangun.</h2>
+          </div>
+
+          <div class="cta-action-col">
+            <p class="cta-copy">
+              Sampaikan rencana renovasi, hunian baru, atau ruang komersial Anda. Kami membuka sesi diskusi awal di studio Kemang maupun secara daring tanpa komitmen.
+            </p>
+            <div class="cta-buttons">
+              <a
+                class="btn btn-primary"
+                href="https://wa.me/6281234567890?text=Halo%20Karsa%20Studio%2C%20saya%20ingin%20menjadwalkan%20konsultasi%20proyek."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Diskusi via WhatsApp</span>
+                <svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="mailto:halo@karsastudio.id?subject=Konsultasi%20Proyek%20%E2%80%94%20Karsa%20Studio"
+              >
+                <span>halo@karsastudio.id</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="brand-logo" href="#beranda">KARSA.</a>
+          <p class="footer-tagline">Studio Desain Interior &amp; Arsitektur.</p>
+        </div>
+
+        <div class="footer-info-col">
+          <p class="footer-label">Alamat Studio</p>
+          <address class="footer-address">
+            Jl. Kemang Timur No. 48<br>
+            Jakarta Selatan 12730, Indonesia
+          </address>
+        </div>
+
+        <div class="footer-info-col">
+          <p class="footer-label">Jam Operasional</p>
+          <p class="footer-text">
+            Senin – Jumat, 09.00 – 17.30 WIB<br>
+            Sabtu dengan perjanjian
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Karsa Studio. Seluruh hak cipta dilindungi.</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#karya">Karya</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

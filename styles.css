@@ -1,0 +1,1156 @@
+/* ==========================================================================
+   Karsa Studio — Editorial Architecture & Interior Portfolio
+   Compatible with Safari iOS 13+ & Chrome Android 80+
+   ========================================================================== */
+
+:root {
+  --bg-primary: #F6F4EF;
+  --bg-secondary: #ECE8E0;
+  --text-primary: #1A1918;
+  --text-secondary: #63605B;
+  --accent: #9A5B3E;
+  --accent-hover: #7D472E;
+  --border-hairline: #D9D4CB;
+  --surface-image: #E5E0D6;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Focus indicators (WCAG 2.4.7 & 1.4.11) */
+:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Typography Helpers */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8125rem 1.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.28s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    color 0.28s var(--ease-editorial);
+}
+
+.btn .icon-arrow {
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.btn:hover .icon-arrow,
+.btn:focus-visible .icon-arrow {
+  transform: translate(2px, -2px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--bg-primary);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.btn-nav {
+  min-height: 42px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.btn-nav:hover,
+.btn-nav:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Editorial Inline Link with Expanding Underline */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color 0.25s var(--ease-editorial);
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.55rem;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.38);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.link-editorial:hover,
+.link-editorial:focus-visible {
+  color: var(--accent);
+}
+
+.link-editorial:hover::after,
+.link-editorial:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   1. Navbar Minimalis
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.brand-logo {
+  font-family: var(--font-serif);
+  font-size: 1.4375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--text-primary);
+  padding: 0.5rem 0;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list-desktop {
+  display: none;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  transition: color 0.25s var(--ease-editorial);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--accent);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile Menu Toggle Button */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-right: -0.5rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Mobile Drawer & Backdrop */
+.mobile-backdrop {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background-color: rgba(26, 25, 24, 0.28);
+  opacity: 0;
+  transition: opacity 0.32s var(--ease-editorial);
+}
+
+.mobile-backdrop.is-open {
+  opacity: 1;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  z-index: 95;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-hairline);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.32s var(--ease-editorial),
+    transform 0.32s var(--ease-editorial);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-drawer-inner {
+  padding-top: 0.75rem;
+  padding-bottom: 2rem;
+}
+
+.mobile-nav-list li {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 1.05rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
+  color: var(--accent);
+}
+
+.mobile-drawer-footer {
+  margin-top: 1.5rem;
+}
+
+.mobile-drawer-meta {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   2. Hero Section (Asimetris)
+   ========================================================================== */
+
+.hero {
+  padding-top: 2.75rem;
+  padding-bottom: 4rem;
+}
+
+.hero-top {
+  display: block;
+}
+
+.hero-title {
+  margin-top: 1.125rem;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-size: clamp(2.3rem, 7.6vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--text-primary);
+}
+
+.hero-detail-col {
+  margin-top: 1.5rem;
+}
+
+.hero-subtitle {
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+.hero-actions .btn-primary {
+  margin-right: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-actions .link-editorial {
+  margin-bottom: 0.5rem;
+}
+
+.hero-media {
+  margin-top: 2.5rem;
+}
+
+.hero-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hero-caption span:first-child {
+  margin-right: 1rem;
+}
+
+/* ==========================================================================
+   Safe Aspect-Ratio Media Frames (iOS 13+ compatible padding-top technique)
+   ========================================================================== */
+
+.media-frame {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  background-color: var(--surface-image);
+}
+
+.media-frame picture,
+.media-frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.media-frame img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+/* Mobile-first balanced proportions */
+.frame-hero {
+  padding-top: 72%;
+}
+
+.frame-featured {
+  padding-top: 70%;
+}
+
+.frame-landscape {
+  padding-top: 75%;
+}
+
+.frame-editorial {
+  padding-top: 78%;
+}
+
+/* ==========================================================================
+   Shared Section Rhythm
+   ========================================================================== */
+
+.section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  scroll-margin-top: var(--header-height);
+}
+
+.section-header {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  margin-bottom: 2.75rem;
+}
+
+.section-title {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-size: clamp(1.95rem, 4.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.section-intro {
+  margin-top: 1rem;
+  max-width: 30rem;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   3. Karya Pilihan (Selected Works)
+   ========================================================================== */
+
+.section-works {
+  padding-top: 2rem;
+}
+
+.works-secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-row-gap: 3rem;
+  row-gap: 3rem;
+  margin-top: 3rem;
+}
+
+.project-link {
+  display: block;
+}
+
+.project-link:hover .media-frame img,
+.project-link:focus-visible .media-frame img {
+  transform: scale(1.03);
+}
+
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.project-name {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  transition: color 0.28s var(--ease-editorial);
+}
+
+.project-link:hover .project-name,
+.project-link:focus-visible .project-name {
+  color: var(--accent);
+}
+
+.project-info {
+  margin-top: 0.3125rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.meta-sep {
+  margin-left: 0.45rem;
+  margin-right: 0.45rem;
+  color: var(--border-hairline);
+}
+
+/* ==========================================================================
+   4. Layanan & Cara Kerja (Hairline List — Zero Shadows/Cards)
+   ========================================================================== */
+
+.services-list {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color 0.28s var(--ease-editorial);
+}
+
+.service-num {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.625rem;
+}
+
+.service-title {
+  font-family: var(--font-serif);
+  font-size: 1.5625rem;
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 0.875rem;
+}
+
+.service-desc {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.service-scope {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+/* Quiet Editorial Process Strip */
+.process-strip {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.process-heading {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-row-gap: 1.125rem;
+  row-gap: 1.125rem;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.process-step-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.process-step-name {
+  margin-top: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   5. Tentang & Testimoni Klien (Soft Stone Editorial Band)
+   ========================================================================== */
+
+.section-testimonial {
+  background-color: var(--bg-secondary);
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.testimonial-wrap {
+  max-width: 960px;
+}
+
+.about-lead {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.about-summary {
+  margin-top: 0.875rem;
+  max-width: 40rem;
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.editorial-quote {
+  margin-top: 2.75rem;
+}
+
+.editorial-quote blockquote p {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-size: clamp(1.55rem, 3.3vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.quote-attribution {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-author {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.quote-project {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   6. CTA Akhir & Footer
+   ========================================================================== */
+
+.section-cta {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-row-gap: 2rem;
+  row-gap: 2rem;
+}
+
+.cta-title {
+  margin-top: 0.875rem;
+  font-family: var(--font-serif);
+  font-size: 2.125rem;
+  font-size: clamp(2rem, 4.8vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.cta-copy {
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.cta-buttons .btn-primary {
+  margin-right: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.cta-buttons .btn-secondary {
+  margin-bottom: 0.75rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 3.5rem;
+  padding-bottom: 2.5rem;
+  background-color: var(--bg-primary);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-row-gap: 2rem;
+  row-gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.footer-tagline {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.footer-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.625rem;
+}
+
+.footer-address,
+.footer-text {
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.footer-copyright {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.875rem;
+}
+
+.footer-links li {
+  margin-right: 1.5rem;
+}
+
+.footer-links li:last-child {
+  margin-right: 0;
+}
+
+.footer-links a {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Scroll Reveal (Progressive Enhancement — Never Traps Content Hidden)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s var(--ease-editorial),
+      transform 0.6s var(--ease-editorial);
+  }
+
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect Reduced Motion Strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-reveal .reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .media-frame img,
+  .btn .icon-arrow,
+  .nav-link::after,
+  .link-editorial::after,
+  .mobile-drawer,
+  .mobile-backdrop {
+    transition: none !important;
+  }
+
+  .project-link:hover .media-frame img,
+  .project-link:focus-visible .media-frame img,
+  .btn:hover .icon-arrow,
+  .btn:focus-visible .icon-arrow {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet >= 768px & Desktop >= 1024px)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 82px;
+  }
+
+  .container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .menu-toggle,
+  .mobile-drawer,
+  .mobile-backdrop {
+    display: none !important;
+  }
+
+  .nav-list-desktop {
+    display: flex;
+  }
+
+  .nav-list-desktop li {
+    margin-left: 2.25rem;
+  }
+
+  .nav-list-desktop li:first-child {
+    margin-left: 0;
+  }
+
+  .nav-list-desktop .nav-cta-item {
+    margin-left: 2.5rem;
+  }
+
+  .hero {
+    padding-top: 4.25rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .frame-hero {
+    padding-top: 52%;
+  }
+
+  .frame-featured {
+    padding-top: 54%;
+  }
+
+  .section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .section-works {
+    padding-top: 2.5rem;
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: 3rem;
+    column-gap: 3rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-intro {
+    margin-top: 0;
+    justify-self: end;
+  }
+
+  /* Asymmetric 2-column row below featured project */
+  .project-featured .project-meta {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .project-featured .project-info {
+    margin-top: 0;
+  }
+
+  .works-secondary-grid {
+    grid-template-columns: 7fr 5fr;
+    grid-column-gap: 2.5rem;
+    column-gap: 2.5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+
+  .frame-landscape {
+    padding-top: 68%;
+  }
+
+  .frame-editorial {
+    padding-top: 86%;
+  }
+
+  /* Hairline Services Grid */
+  .service-row {
+    grid-template-columns: 4.5rem 5fr 7fr;
+    grid-column-gap: 2rem;
+    column-gap: 2rem;
+    align-items: baseline;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .service-row:hover {
+    background-color: var(--bg-secondary);
+  }
+
+  .service-num,
+  .service-title {
+    margin-bottom: 0;
+  }
+
+  .process-steps {
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 2rem;
+    column-gap: 2rem;
+  }
+
+  .section-testimonial {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .section-cta {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .footer-top {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-column-gap: 2.5rem;
+    column-gap: 2.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-links {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 5.25rem;
+    padding-bottom: 6.5rem;
+  }
+
+  /* Asymmetric Editorial Hero Split */
+  .hero-top {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    grid-column-gap: 3.5rem;
+    column-gap: 3.5rem;
+    align-items: end;
+  }
+
+  .hero-detail-col {
+    margin-top: 0;
+    padding-bottom: 0.35rem;
+  }
+
+  .hero-media {
+    margin-top: 3.5rem;
+  }
+
+  .cta-grid {
+    grid-template-columns: 6fr 6fr;
+    grid-column-gap: 3.5rem;
+    column-gap: 3.5rem;
+    align-items: end;
+  }
+}
+
+/* Mobile Narrow Viewport Safety (<= 400px, e.g. 375px iPhone SE/Mini) */
+@media (max-width: 400px) {
+  .hero-actions .btn-primary,
+  .cta-buttons .btn {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .hero-actions .link-editorial {
+    margin-top: 0.25rem;
+  }
+}
