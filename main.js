@@ -63,7 +63,7 @@
           drawer.hidden = true;
           backdrop.hidden = true;
         }
-      }, 330);
+      }, 230);
     }
 
     if (restoreFocus) {
@@ -118,8 +118,8 @@
     if (!el || el.classList.contains('is-visible')) return;
     var delay = parseInt(el.getAttribute('data-delay'), 10);
     if (!isNaN(delay) && delay > 0) {
-      // Cap stagger delay at 80ms increments for crisp editorial flow
-      el.style.transitionDelay = Math.min(delay, 160) + 'ms';
+      // Cap stagger delay at 60ms increments (max 120ms) for crisp editorial flow
+      el.style.transitionDelay = Math.min(delay, 120) + 'ms';
     }
     el.classList.add('is-visible');
   }
